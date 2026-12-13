@@ -21,9 +21,6 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.ViewTreeLifecycleOwner
-import androidx.lifecycle.ViewTreeViewModelStoreOwner
-import androidx.savedstate.ViewTreeSavedStateRegistryOwner
 import com.example.aiassistant.Channels
 import com.example.aiassistant.R
 import com.example.aiassistant.core.AssistantSettings
@@ -118,9 +115,6 @@ class FloatingAssistantService : Service() {
             y = bubbleY
         }
         val view = ComposeView(this).apply {
-            ViewTreeLifecycleOwner.set(this, owner)
-            ViewTreeSavedStateRegistryOwner.set(this, owner)
-            ViewTreeViewModelStoreOwner.set(this, owner)
             setContent { FloatingOverlay(state = uiState, actions = actions) }
         }
         composeView = view
