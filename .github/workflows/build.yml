@@ -21,11 +21,9 @@ jobs:
 
       - name: Prepare Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;34.0.0
+
+      - name: Install Android SDK packages
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;34.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
